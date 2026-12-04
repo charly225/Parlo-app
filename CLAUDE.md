@@ -74,6 +74,7 @@ src/
 ## Environnement & workflow
 
 - **Windows 11 + VS Code.** Les commandes shell sont écrites pour **PowerShell**.
+- Appareils de test : Android = appareil principal (development build) ; iPhone = Expo Go pour les vérifications visuelles.
 - **C'est Claude qui exécute ou propose les commandes** : l'utilisateur ne tape rien à la main.
 - **Une étape à la fois** : faire uniquement ce qui est demandé, puis **résumer ce qui a été fait et s'arrêter**.
 - **Demander avant d'installer** toute dépendance absente de la stack ci-dessus.
