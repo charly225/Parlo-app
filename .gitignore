@@ -25,7 +25,9 @@ web-build/
 *.p12
 *.key
 *.mobileprovision
+*.pem
 *.orig.*
+.kotlin/
 
 # ─── TypeScript ─────────────────────────────────────────────
 *.tsbuildinfo
