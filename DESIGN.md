@@ -180,7 +180,7 @@ Cercle de 80px, fond `terracotta`, icône de 32px, entouré de 2 anneaux concent
 - **Bascule FR / EN** : pill avec bordure (Discussion libre).
 
 ### Tab bar
-4 onglets : **Parcours · Parler · Mots · Profil**. Fixée en bas, fond `surface-card`, bordure haute `outline-variant`, icône de 24px et `label-md`. Onglet actif en `primary` (icône plus opaque), inactif en `on-surface-muted`. Elle n'apparaît que sur Accueil, Mots et Profil.
+4 entrées : **Parcours · Parler · Mots · Profil**. « Parler » est un bouton d'action qui ouvre la Discussion libre, pas un onglet (§8.22). Fixée en bas, fond `surface-card`, bordure haute `outline-variant`, icône de 24px et `label-md`. Onglet actif en `primary` (icône plus opaque), inactif en `on-surface-muted`. Elle n'apparaît que sur Accueil, Mots et Profil.
 
 ### Barres de progression
 - **Linéaire** : piste `outline-variant`, remplissage `primary`, `rounded-full`. Hauteur 8px (Leçon, objectif du Profil) ou 6px (Flashcards).
@@ -204,13 +204,13 @@ Carte `rounded-xl` avec 2 cartes empilées dessous (`surface-subtle`, `surface-c
 
 | # | Écran | Rôle | Composants | Vient de | Va vers |
 |---|---|---|---|---|---|
-| 1 | **Accueil** (tab Parcours) | Hub quotidien : prochaine session, accès libre, progression du parcours | Header (salutation, badge série, badge niveau), carte hero et CTA voix, 2 cartes interactives, liste des modules (3 états), tab bar | Résumé (« Continuer vers le parcours »), tab bar, abandon de leçon sans exercice fait | Leçon guidée (CTA ou module du parcours), Discussion libre, Mes Flashcards, onglets Mots et Profil |
-| 2 | **Leçon guidée** | Exercice oral guidé par scénario, avec feedback mot à mot | Bouton fermer, barre de progression, bouton aide, badge scénario, carte question (vitesse 0.8x, réécouter), carte phrase cible avec surlignage de feedback, carte astuce, micro 80px, « Écouter modèle », « Passer » | Accueil (CTA ou module), Résumé (« Refaire cette session ») | Résumé de session (fin de leçon). Bouton fermer : dialogue de confirmation (voir §8). Plein écran, sans tab bar |
-| 3 | **Discussion libre** (tab Parler) | Conversation libre avec l'IA Maya | Top bar sticky (retour, avatar Maya et statut, bascule FR/EN), bulles IA et utilisateur, popover de définition « + Sauvegarder », « Expliquer en français », bouton mode clavier, CTA voix « Appuyer pour parler » | Accueil (carte), tab Parler | Résumé de session (retour = « Terminer et voir le résumé »). Sans tab bar. Mode clavier : bascule dans l'écran |
-| 4 | **Mes Flashcards** | Révision par répétition espacée | Bouton retour, titre « Révision du jour • 4 / 12 », barre de progression fine, flashcard empilée, 3 boutons d'évaluation (À revoir 1 min / Presque 1 jour / Maîtrisé 4 jours) | Accueil (carte), Mots (« Réviser ») | Mots (retour). Sans tab bar |
-| 5 | **Mots** (tab Mots) | Bibliothèque de vocabulaire sauvegardé | Header et compteur, bannière de révision et CTA, recherche, chips de filtre (Tous / À revoir / Maîtrisés / Faux amis), liste de mots (écouter, indicateur de maîtrise), tab bar | Tab bar, Flashcards (retour) | Mes Flashcards (« Réviser »), bottom sheet de détail d'un mot, autres onglets |
+| 1 | **Accueil** (tab Parcours) | Hub quotidien : prochaine session, accès libre, progression du parcours | Header (salutation, badge série, badge niveau), carte hero et CTA voix, 2 cartes interactives, liste des modules (3 états), tab bar | Résumé (« Continuer vers le parcours »), tab bar, abandon de leçon sans exercice fait | Leçon guidée (CTA, module en cours ou module terminé ; les modules verrouillés ne sont pas cliquables), Discussion libre, Mes Flashcards, onglets Mots et Profil |
+| 2 | **Leçon guidée** | Exercice oral guidé par scénario, avec feedback mot à mot | Bouton fermer, barre de progression, badge scénario, carte question (vitesse 0.8x, réécouter), carte phrase cible avec surlignage de feedback, carte astuce, micro 80px, « Écouter modèle », « Passer ». Bouton aide masqué en V1 (§8.26) | Accueil (CTA ou module), Résumé (« Refaire cette session ») | Résumé de session (fin de leçon). Bouton fermer et retour Android : modale de confirmation stylée (§8.21, §8.28). Plein écran, sans tab bar |
+| 3 | **Discussion libre** (bouton Parler) | Conversation libre avec l'IA Maya | Top bar sticky (retour, avatar Maya et statut, bascule FR/EN), bulles IA et utilisateur, popover de définition « + Sauvegarder », « Expliquer en français », bouton mode clavier, CTA voix « Appuyer pour parler » | Accueil (carte), bouton Parler de la tab bar, Résumé (« Nouvelle discussion ») | Résumé de session (retour = « Terminer et voir le résumé »). Retour Android : Résumé si ≥ 1 échange, sinon écran précédent (§8.27). Sans tab bar. Mode clavier : bascule dans l'écran |
+| 4 | **Mes Flashcards** | Révision par répétition espacée | Bouton retour, titre « Révision du jour • 4 / 12 », barre de progression fine, flashcard empilée, 3 boutons d'évaluation (À revoir 1 min / Presque 1 jour / Maîtrisé 4 jours) | Accueil (carte), Mots (« Réviser ») | Écran d'origine (retour = `back()`, §8.23). Sans tab bar |
+| 5 | **Mots** (tab Mots) | Bibliothèque de vocabulaire sauvegardé | Header et compteur, bannière de révision et CTA, recherche, chips de filtre (Tous / À revoir / Maîtrisés / Faux amis), liste de mots (écouter, indicateur de maîtrise), tab bar | Tab bar, Flashcards (retour) | Mes Flashcards (« Réviser »), bottom sheet de détail d'un mot (contenu : §8.29), autres onglets |
 | 6 | **Profil** (tab Profil) | Stats, objectif hebdo, préférences de Maya | Avatar initiales, 3 cartes de stats, carte objectif (barre et semaine), liste des préférences (accent, vitesse, niveau de correction, switch hors-ligne), tab bar | Tab bar | Autres onglets. Lignes de préférences non cliquables en V1 |
-| 7 | **Résumé de session** | Bilan après une leçon ou une discussion (complet ou partiel) | Médaillon de succès, titre display, 3 métriques (mots parlés, clarté, XP/série), 2 cartes d'amélioration (correction, prononciation), chips des mots ajoutés, CTA « Continuer vers le parcours », bouton texte « Refaire cette session » | Leçon guidée (fin ou abandon avec ≥ 1 exercice), Discussion libre | Accueil (CTA), Leçon guidée (refaire). Sans tab bar |
+| 7 | **Résumé de session** | Bilan après une leçon ou une discussion (complet ou partiel) | Médaillon de succès, titre display, 3 métriques (mots parlés, clarté, XP/série), 2 cartes d'amélioration (correction, prononciation), chips des mots ajoutés, CTA « Continuer vers le parcours », bouton texte « Refaire cette session » (« Nouvelle discussion » après une Discussion libre) | Leçon guidée (fin ou abandon avec ≥ 1 exercice), Discussion libre | Accueil (CTA), Leçon guidée (« Refaire cette session ») ou Discussion libre (« Nouvelle discussion », §8.24). Sans tab bar |
 
 ---
 
@@ -342,8 +342,17 @@ Ces arbitrages priment sur les maquettes Stitch en cas de conflit.
 19. « FR / EN » = **traduction affichée sur place**.
 20. « Expliquer en français » = **requête à Maya**.
 21. **Abandon d'une leçon** : dialogue de confirmation, puis Résumé partiel si au moins 1 exercice est fait, sinon retour à l'Accueil.
+22. **« Parler » dans la tab bar** = bouton d'action, pas un onglet : `router.push('/free-speak')`. La Discussion libre n'a pas de tab bar.
+23. **Retour depuis Mes Flashcards** = `router.back()` : on revient à l'écran d'origine (Accueil ou Mots).
+24. **Résumé après une Discussion libre** : « Refaire cette session » devient « Nouvelle discussion » et fait `router.replace('/free-speak')`. Après une leçon, « Refaire cette session » fait `router.replace('/lesson/:id')`.
+25. **Modules du parcours** : les modules terminés sont cliquables (refaire la leçon) ; les modules verrouillés ne le sont pas.
+26. **Bouton « aide » de la Leçon guidée** : masqué en V1.
+27. **Retour matériel Android dans la Discussion libre** : Résumé s'il y a eu au moins 1 échange, sinon `router.back()`.
+28. **Dialogue d'abandon de leçon** : modale stylée avec les tokens (pas d'`Alert` natif). Elle se code avec l'écran Leçon guidée.
+29. **Détail d'un mot (contenu V1)** : mot, traduction, phonétique francisée + API, phrase d'exemple, bouton « Écouter » (TTS), « Ajouter aux flashcards » / « Supprimer ».
+30. **Bottom sheet** : route `/word/[wordId]` présentée en `formSheet` (react-native-screens), sans dépendance supplémentaire.
 
 ### Tokens non utilisés
-22. Conservés et marqués **« Réservé »** : `display-lg`, `outline`, `on-success`, `on-success-container`, `on-terracotta-container`, `surface-enter`.
+31. Conservés et marqués **« Réservé »** : `display-lg`, `outline`, `on-success`, `on-success-container`, `on-terracotta-container`, `surface-enter`.
 
 > Note : le canevas Stitch « Parlo - Design System » (nœud `node_16521397379052261916`) n'est pas exposé comme écran par le MCP ; son contenu n'a pas pu être lu.
