@@ -10,6 +10,8 @@ import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect } from 'react';
 
+import { DataProvider } from '@/data';
+
 // Keep the native splash screen visible until fonts are ready.
 void SplashScreen.preventAutoHideAsync();
 
@@ -36,30 +38,32 @@ export default function RootLayout() {
   }
 
   return (
-    <Stack screenOptions={{ headerShown: false }}>
-      <Stack.Screen name="(tabs)" />
-      {/* Swipe-to-dismiss is off: closing goes through the abandon dialog (DESIGN.md §8.21). */}
-      <Stack.Screen
-        name="lesson/[lessonId]"
-        options={{ presentation: 'fullScreenModal', gestureEnabled: false }}
-      />
-      {/* Going back leads to the summary, not to the previous screen (DESIGN.md §8.27). */}
-      <Stack.Screen name="free-speak" options={{ gestureEnabled: false }} />
-      <Stack.Screen name="flashcards" />
-      {/* Always reached with router.replace. */}
-      <Stack.Screen name="summary/[sessionId]" options={{ gestureEnabled: false }} />
-      {/* Word detail bottom sheet (DESIGN.md §8.16, §8.30). */}
-      <Stack.Screen
-        name="word/[wordId]"
-        options={{
-          presentation: 'formSheet',
-          sheetAllowedDetents: [0.6, 1],
-          sheetGrabberVisible: true,
-        }}
-      />
-      <Stack.Protected guard={__DEV__}>
-        <Stack.Screen name="dev/design-check" />
-      </Stack.Protected>
-    </Stack>
+    <DataProvider>
+      <Stack screenOptions={{ headerShown: false }}>
+        <Stack.Screen name="(tabs)" />
+        {/* Swipe-to-dismiss is off: closing goes through the abandon dialog (DESIGN.md §8.21). */}
+        <Stack.Screen
+          name="lesson/[lessonId]"
+          options={{ presentation: 'fullScreenModal', gestureEnabled: false }}
+        />
+        {/* Going back leads to the summary, not to the previous screen (DESIGN.md §8.27). */}
+        <Stack.Screen name="free-speak" options={{ gestureEnabled: false }} />
+        <Stack.Screen name="flashcards" />
+        {/* Always reached with router.replace. */}
+        <Stack.Screen name="summary/[sessionId]" options={{ gestureEnabled: false }} />
+        {/* Word detail bottom sheet (DESIGN.md §8.16, §8.30). */}
+        <Stack.Screen
+          name="word/[wordId]"
+          options={{
+            presentation: 'formSheet',
+            sheetAllowedDetents: [0.6, 1],
+            sheetGrabberVisible: true,
+          }}
+        />
+        <Stack.Protected guard={__DEV__}>
+          <Stack.Screen name="dev/design-check" />
+        </Stack.Protected>
+      </Stack>
+    </DataProvider>
   );
 }

@@ -15,8 +15,9 @@
 | Framework | React Native + Expo (SDK stable récent) + **Expo Router** |
 | Langage | TypeScript **strict** (`strict: true`) : **aucun `any`**, **aucun `@ts-ignore`** / `@ts-expect-error` |
 | Styles | **NativeWind** (Tailwind), avec uniquement les tokens de [DESIGN.md](DESIGN.md). **Aucune couleur hex en dur** dans les composants |
-| Stockage | **expo-sqlite** pour tout le stockage local (leçons, mots, flashcards, progression) |
-| Révision | Répétition espacée **SM-2 ou FSRS**, en TypeScript pur et testable |
+| Stockage | **expo-sqlite** pour les données utilisateur (mots, flashcards, sessions, progression, profil). Le contenu des leçons est du **JSON embarqué** validé par Zod |
+| Révision | Répétition espacée **FSRS** via **ts-fsrs**, encapsulé dans `src/lib/srs/` |
+| Tests | **jest-expo** (`npm test`) |
 | Voix (TTS) | **expo-speech** (voix en-US / en-GB) |
 | Voix (STT) | **expo-speech-recognition** + **mode saisie clavier** de secours, toujours disponible |
 | Feedback des leçons | Algorithme **local** : Levenshtein / diff mot à mot, en TS pur, sans IA |
@@ -32,25 +33,31 @@
 
 ## Architecture cible
 
-À respecter quand on la créera. **Ne pas la créer tant que ce n'est pas demandé.**
+À respecter quand on la créera. **Ne pas créer un dossier tant que ce n'est pas demandé.**
+
+**Modèle de données : [docs/DATA-MODEL.md](docs/DATA-MODEL.md) est la source de vérité** (entités, règles métier V1, écran → données, repositories, seuils). Le lire avant de toucher à `domain/`, `content/`, `data/` ou `lib/`, et le mettre à jour dans le même changement.
 
 ```
 app/                 # Expo Router routes only (thin screens)
 src/
   components/        # Reusable UI (Button, Card, MicButton, ChatBubble…)
   features/          # Feature modules (lesson, free-speak, flashcards, words, profile)
+  domain/            # Zod schemas + inferred types + named thresholds (imports zod only)
+  content/           # Lesson JSON (modules.json, lessons/*.json) + registry, validation, cache
+  data/              # Repository interfaces, DataProvider + useRepositories()
+    mock/            # In-memory implementations + seed
+    sqlite/          # expo-sqlite implementations + migrations (later)
   services/
     ai/              # AiTutor interface + providers (groq, gemini) + Zod schemas
     speech/          # TTS / STT wrappers + keyboard fallback
-    db/              # expo-sqlite access, migrations, repositories
-  lib/               # Pure logic: levenshtein, word diff, SRS scheduler, utils
+  lib/               # Pure logic: levenshtein, word diff, SRS (ts-fsrs wrapper), streak, utils
   theme/             # Design tokens (mirrors DESIGN.md)
-  types/             # Shared TS types
 ```
 
 - `app/` contient des écrans fins : ils composent `features/` et `components/` et ne portent aucune logique métier.
-- La logique pure (`src/lib/`) n'importe ni React ni Expo, ce qui la rend testable sans mock.
-- L'accès à SQLite passe uniquement par `src/services/db/` (repositories typés).
+- La logique pure (`src/lib/`) et `src/domain/` n'importent ni React ni Expo, ce qui les rend testables sans mock.
+- Les types partagés sont les types inférés des schémas Zod de `src/domain/` (pas de dossier `types/`).
+- L'accès aux données passe uniquement par les repositories de `src/data/`, obtenus via `useRepositories()`. Les repositories ne portent aucune règle métier.
 
 ## Conventions
 

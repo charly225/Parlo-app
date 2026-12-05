@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "id": "m01-l02-hotel-problem",
+  "moduleId": "m01-travel-basics",
+  "title": "Gérer un imprévu à l'hôtel",
+  "scenarioLabel": "À la réception",
+  "level": "A2",
+  "accent": "en-US",
+  "estimatedMinutes": 5,
+  "exercises": [
+    {
+      "id": "ex1",
+      "type": "repeat",
+      "target": {
+        "text": "Excuse me, I have a problem with my room.",
+        "translationFr": "Excusez-moi, j'ai un problème avec ma chambre."
+      },
+      "tipFr": "« Excuse me » sert à attirer l'attention poliment, avant de demander quelque chose."
+    },
+    {
+      "id": "ex2",
+      "type": "respond",
+      "prompt": {
+        "text": "I'm sorry to hear that. What's the problem?",
+        "translationFr": "Je suis désolé de l'apprendre. Quel est le problème ?"
+      },
+      "target": {
+        "text": "The air conditioning isn't working.",
+        "translationFr": "La climatisation ne fonctionne pas."
+      },
+      "accepted": ["The AC isn't working.", "The air conditioning doesn't work.", "The heating isn't working."],
+      "tipFr": "Pour un appareil en panne, on dit « isn't working », pas « doesn't function »."
+    },
+    {
+      "id": "ex3",
+      "type": "respond",
+      "prompt": {
+        "text": "Which room are you in?",
+        "translationFr": "Dans quelle chambre êtes-vous ?"
+      },
+      "target": { "text": "I'm in room 412.", "translationFr": "Je suis dans la chambre 412." },
+      "accepted": ["Room 412.", "It's room 412."],
+      "tipFr": "Les numéros de chambre se lisent souvent chiffre par chiffre : « four one two »."
+    },
+    {
+      "id": "ex4",
+      "type": "complete",
+      "prompt": {
+        "text": "I can send someone up in an hour.",
+        "translationFr": "Je peux envoyer quelqu'un dans une heure."
+      },
+      "template": "Could I ___ rooms, please?",
+      "answer": "change",
+      "translationFr": "Est-ce que je pourrais changer de chambre, s'il vous plaît ?",
+      "accepted": ["switch", "swap"],
+      "tipFr": "« Could I… ? » est plus poli que « Can I… ? » quand on demande un service."
+    },
+    {
+      "id": "ex5",
+      "type": "respond",
+      "prompt": {
+        "text": "Of course. Would you like help with your luggage?",
+        "translationFr": "Bien sûr. Voulez-vous de l'aide pour vos bagages ?"
+      },
+      "target": { "text": "Yes, please. That would be great.", "translationFr": "Oui, volontiers. Ce serait super." },
+      "accepted": ["Yes, please.", "No, thank you. I'm fine.", "No, thanks."]
+    },
+    {
+      "id": "ex6",
+      "type": "repeat",
+      "target": {
+        "text": "Thank you so much for your help.",
+        "translationFr": "Merci beaucoup pour votre aide."
+      }
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "v-air-conditioning",
+      "text": "air conditioning",
+      "translationFr": "climatisation",
+      "phoneticFr": "/èr kone-di-che-ning/",
+      "ipa": "/ˈer kənˌdɪʃənɪŋ/",
+      "example": "The air conditioning isn't working."
+    },
+    {
+      "id": "v-luggage",
+      "text": "luggage",
+      "translationFr": "bagages",
+      "phoneticFr": "/leu-guidj/",
+      "ipa": "/ˈlʌɡɪdʒ/",
+      "example": "Would you like help with your luggage?"
+    },
+    {
+      "id": "v-front-desk",
+      "text": "front desk",
+      "translationFr": "réception (d'un hôtel)",
+      "phoneticFr": "/freunt dèsk/",
+      "ipa": "/ˌfrʌnt ˈdesk/",
+      "example": "Please call the front desk."
+    },
+    {
+      "id": "v-to-work",
+      "text": "to work",
+      "translationFr": "fonctionner (pour un appareil)",
+      "phoneticFr": "/tou weurk/",
+      "ipa": "/tə ˈwɝːk/",
+      "example": "The shower isn't working."
+    }
+  ]
+}

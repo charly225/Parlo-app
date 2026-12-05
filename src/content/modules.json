@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "modules": [
+    {
+      "id": "m01-travel-basics",
+      "title": "Se débrouiller en voyage",
+      "level": "A2",
+      "lessonIds": ["m01-l01-cafe-london", "m01-l02-hotel-problem"]
+    },
+    {
+      "id": "m02-work-introductions",
+      "title": "Se présenter au travail",
+      "level": "A2",
+      "lessonIds": []
+    },
+    {
+      "id": "m03-meeting-opinions",
+      "title": "Donner son avis en réunion",
+      "level": "B1",
+      "lessonIds": []
+    }
+  ]
+}

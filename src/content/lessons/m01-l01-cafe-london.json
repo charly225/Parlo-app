@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "id": "m01-l01-cafe-london",
+  "moduleId": "m01-travel-basics",
+  "title": "Commander dans un café à Londres",
+  "scenarioLabel": "Au café",
+  "level": "A2",
+  "accent": "en-GB",
+  "estimatedMinutes": 4,
+  "exercises": [
+    {
+      "id": "ex1",
+      "type": "repeat",
+      "target": { "text": "Hi, good morning!", "translationFr": "Bonjour !" },
+      "tipFr": "En anglais, « good morning » s'utilise seulement le matin. L'après-midi, un simple « Hi » suffit."
+    },
+    {
+      "id": "ex2",
+      "type": "respond",
+      "prompt": {
+        "text": "What would you like to drink today?",
+        "translationFr": "Que souhaitez-vous boire aujourd'hui ?"
+      },
+      "target": {
+        "text": "I would like a coffee, please.",
+        "translationFr": "Je voudrais un café, s'il vous plaît."
+      },
+      "accepted": ["I'd like a coffee, please.", "Can I have a coffee, please?", "A coffee, please."],
+      "tipFr": "Prononce bien le « z » final de « please » (/pliːz/), sans forcer sur le « i »."
+    },
+    {
+      "id": "ex3",
+      "type": "respond",
+      "prompt": {
+        "text": "Sure. What size would you like?",
+        "translationFr": "Bien sûr. Quelle taille voulez-vous ?"
+      },
+      "target": {
+        "text": "A large one, please.",
+        "translationFr": "Un grand, s'il vous plaît."
+      },
+      "accepted": ["Large, please.", "A small one, please.", "Small, please.", "A medium one, please.", "Medium, please."],
+      "tipFr": "« One » évite de répéter « coffee » : « a large one » = « un grand »."
+    },
+    {
+      "id": "ex4",
+      "type": "complete",
+      "prompt": { "text": "Eat in or take away?", "translationFr": "Sur place ou à emporter ?" },
+      "template": "___, please.",
+      "answer": "Take away",
+      "translationFr": "À emporter, s'il vous plaît.",
+      "accepted": ["To take away", "Eat in"],
+      "tipFr": "À Londres, on dit « take away » ; « to go » est plutôt américain."
+    },
+    {
+      "id": "ex5",
+      "type": "respond",
+      "prompt": {
+        "text": "That's three pounds fifty. Card or cash?",
+        "translationFr": "Ça fait 3,50 £. Carte ou espèces ?"
+      },
+      "target": { "text": "Card, please.", "translationFr": "Par carte, s'il vous plaît." },
+      "accepted": ["By card, please.", "Cash, please.", "I'll pay by card."]
+    },
+    {
+      "id": "ex6",
+      "type": "complete",
+      "template": "Thank you, have a ___ day!",
+      "answer": "nice",
+      "translationFr": "Merci, bonne journée !",
+      "accepted": ["good", "great", "lovely"],
+      "tipFr": "« Lovely » est très britannique et toujours bien reçu."
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "v-take-away",
+      "text": "take away",
+      "translationFr": "à emporter",
+      "phoneticFr": "/téïk e-ouéï/",
+      "ipa": "/teɪk əˈweɪ/",
+      "example": "Eat in or take away?"
+    },
+    {
+      "id": "v-would-like",
+      "text": "I would like",
+      "translationFr": "je voudrais",
+      "phoneticFr": "/aï woud laïk/",
+      "ipa": "/aɪ wʊd laɪk/",
+      "example": "I would like a coffee, please."
+    },
+    {
+      "id": "v-cash",
+      "text": "cash",
+      "translationFr": "espèces, liquide",
+      "phoneticFr": "/kach/",
+      "ipa": "/kæʃ/",
+      "example": "Card or cash?"
+    },
+    {
+      "id": "v-actually",
+      "text": "actually",
+      "translationFr": "en fait, à vrai dire",
+      "phoneticFr": "/ak-tchou-li/",
+      "ipa": "/ˈæktʃuəli/",
+      "example": "Actually, I'll have a tea.",
+      "falseFriendNoteFr": "Ne veut pas dire « actuellement » (qui se dit « currently »)."
+    }
+  ]
+}
