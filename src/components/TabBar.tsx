@@ -1,8 +1,9 @@
 import type { BottomTabBarProps } from 'expo-router/js-tabs';
 import { useRouter, type Href } from 'expo-router';
-import { Pressable, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 
 import { Bookmark, ICON_STROKE_WIDTH, Mic, TrendingUp, User, type LucideIcon } from './icons';
+import { PressableScale } from './ui';
 
 type TabBarItem = {
   label: string;
@@ -32,16 +33,17 @@ function TabBarButton({ label, Icon, active, role, onPress }: TabBarButtonProps)
   const colorClass = active ? 'text-primary' : 'text-on-surface-muted';
 
   return (
-    <Pressable
+    <PressableScale
       accessibilityRole={role}
       accessibilityLabel={label}
       accessibilityState={role === 'tab' ? { selected: active } : undefined}
       onPress={onPress}
-      className="flex-1 items-center gap-1 rounded-sm py-2 active:opacity-90"
+      pressedScale={0.96}
+      className="flex-1 items-center gap-1 rounded-sm py-2"
     >
       <Icon size={24} strokeWidth={ICON_STROKE_WIDTH} className={colorClass} />
       <Text className={`font-label text-xs tracking-[0.2px] ${colorClass}`}>{label}</Text>
-    </Pressable>
+    </PressableScale>
   );
 }
 

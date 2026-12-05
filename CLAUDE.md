@@ -77,6 +77,8 @@ src/
 - Les 7 écrans de référence sont : Accueil, Leçon guidée, Discussion libre, Mes Flashcards, Mots, Profil, Résumé de session.
 - Les points marqués **« À confirmer »** dans DESIGN.md se tranchent avec l'utilisateur. Ne jamais les deviner.
 - En cas d'écart entre Stitch et la palette de référence (voir la section « Décisions (V1) » de [DESIGN.md](DESIGN.md)), demander avant de choisir.
+- **Tout élément pressable passe par `PressableScale`** (`src/components/ui`), jamais par `Pressable` ou un composant Reanimated nu. Ne jamais mettre `className` et un style Reanimated (`useAnimatedStyle`) sur le même composant : sur natif, NativeWind les fusionne en un seul objet, que Reanimated traite comme un style animé, et toutes les classes sont perdues.
+- **Le rendu se valide sur Android** (appareil principal), pas seulement sur le web : le web n'utilise pas le même moteur de styles et masque ce genre de bug.
 
 ## Environnement & workflow
 

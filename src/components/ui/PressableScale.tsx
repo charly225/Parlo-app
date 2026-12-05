@@ -1,6 +1,12 @@
 import { cssInterop } from 'nativewind';
 import type { ReactNode } from 'react';
-import { Pressable, type GestureResponderEvent, type PressableProps } from 'react-native';
+import {
+  Pressable,
+  type GestureResponderEvent,
+  type PressableProps,
+  type StyleProp,
+  type ViewStyle,
+} from 'react-native';
 import Animated, {
   Easing,
   useAnimatedStyle,
@@ -9,7 +15,29 @@ import Animated, {
 } from 'react-native-reanimated';
 
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
-cssInterop(AnimatedPressable, { className: 'style' });
+
+type ScalablePressableProps = Omit<PressableProps, 'style' | 'children'> & {
+  /** Read by NativeWind only: resolved into `classStyle`. */
+  className?: string;
+  /** Styles resolved from `className` (set by cssInterop below). */
+  classStyle?: StyleProp<ViewStyle>;
+  /** Reanimated style handle. Must stay a separate array entry. */
+  animatedStyle: ReturnType<typeof useAnimatedStyle>;
+  children?: ReactNode;
+};
+
+/**
+ * Never let NativeWind put className styles and a Reanimated style in the same
+ * `style` prop: on native it merges them into one object (Object.assign), which
+ * then carries the Reanimated `viewDescriptors` key, so Reanimated takes the
+ * whole object for its animated handle and drops every className style.
+ * className is therefore resolved into its own prop, and both styles reach the
+ * animated component as separate entries of a style array.
+ */
+function ScalablePressable({ classStyle, animatedStyle, ...rest }: ScalablePressableProps) {
+  return <AnimatedPressable {...rest} style={[classStyle, animatedStyle]} />;
+}
+cssInterop(ScalablePressable, { className: 'classStyle' });
 
 // DESIGN.md §4.4, token `tap-feedback`: 120 ms, ease-out.
 const TAP_FEEDBACK = { duration: 120, easing: Easing.out(Easing.quad) };
@@ -21,7 +49,10 @@ export type PressableScaleProps = Omit<PressableProps, 'style' | 'children'> & {
   children?: ReactNode;
 };
 
-/** Pressable that shrinks slightly while pressed. Internal building block of the UI kit. */
+/**
+ * Pressable that shrinks slightly while pressed. Every pressable of the UI kit
+ * goes through it (see CLAUDE.md, "UI & design").
+ */
 export function PressableScale({
   pressedScale = 0.98,
   onPressIn,
@@ -43,13 +74,13 @@ export function PressableScale({
   };
 
   return (
-    <AnimatedPressable
+    <ScalablePressable
       {...rest}
-      style={animatedStyle}
+      animatedStyle={animatedStyle}
       onPressIn={handlePressIn}
       onPressOut={handlePressOut}
     >
       {children}
-    </AnimatedPressable>
+    </ScalablePressable>
   );
 }

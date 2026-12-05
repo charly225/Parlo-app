@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+import { PressableScale } from './ui';
 
 export type PlaceholderAction = {
   label: string;
@@ -44,14 +46,14 @@ export function ScreenPlaceholder({
       </View>
 
       {actions.map((action) => (
-        <Pressable
+        <PressableScale
           key={action.label}
           accessibilityRole="button"
           onPress={action.onPress}
-          className="items-center rounded-lg border border-outline-variant bg-surface-card px-4 py-3 active:opacity-90"
+          className="items-center rounded-lg border border-outline-variant bg-surface-card px-4 py-3"
         >
           <Text className="font-label-lg text-base text-on-surface">{action.label}</Text>
-        </Pressable>
+        </PressableScale>
       ))}
 
       {children}
