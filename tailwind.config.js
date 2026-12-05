@@ -66,8 +66,21 @@ module.exports = {
         'body-medium': ['Inter_500Medium'],
         label: ['Inter_600SemiBold'],
       },
+      // Type scale from DESIGN.md §3 (size / line height / letter spacing).
+      // Pair each size with its font family through AppText, not by hand.
       fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px' }], // reserved
+        'display-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px' }],
+        'headline-sm': ['17px', { lineHeight: '22px', letterSpacing: '-0.1px' }],
+        'title-md': ['15px', { lineHeight: '20px' }],
+        'body-md': ['14px', { lineHeight: '20px' }],
+        'body-sm': ['13px', { lineHeight: '18px' }],
         caption: ['13px', { lineHeight: '18px' }], // = body-sm
+        'label-lg': ['15px', { lineHeight: '20px' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.6px' }],
       },
       borderRadius: {
         xs: '8px',
