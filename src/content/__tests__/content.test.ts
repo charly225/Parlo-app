@@ -15,6 +15,23 @@ describe('bundled content', () => {
     expect(parsed.error?.issues).toBeUndefined();
   });
 
+  // DATA-MODEL §5 writing rule: the canonical form goes in target/answer, variants in accepted.
+  it('writes target and answer without ambiguous contraction or number > 100', () => {
+    const AMBIGUOUS_CONTRACTION = /[a-z]['’][ds]\b/i;
+    const offenders: string[] = [];
+    for (const raw of RAW_LESSONS) {
+      const lesson = Lesson.parse(raw);
+      for (const exercise of lesson.exercises) {
+        const text = exercise.type === 'complete' ? exercise.answer : exercise.target.text;
+        const bigNumber = (text.match(/\d+/g) ?? []).some((digits) => Number(digits) > 100);
+        if (AMBIGUOUS_CONTRACTION.test(text) || bigNumber) {
+          offenders.push(`${lesson.id}/${exercise.id}: ${text}`);
+        }
+      }
+    }
+    expect(offenders).toEqual([]);
+  });
+
   it('has no cross-reference error', () => {
     expect(validateContent(RAW_MODULES, RAW_LESSONS).errors).toEqual([]);
   });

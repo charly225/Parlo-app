@@ -16,7 +16,7 @@ export type WeekDay = {
 export type WeeklyProgress = {
   /** Monday → Sunday. */
   days: WeekDay[];
-  /** Ticked days this week (the "N" of "N / M sessions"). */
+  /** Ticked days this week (the "N" of "N / M jours actifs"). */
   activeDays: number;
   /** profile.weeklyGoal.sessionsPerWeek (the "M"). */
   goal: number;

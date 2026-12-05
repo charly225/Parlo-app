@@ -64,7 +64,8 @@ Conventions :
 Ces règles sont implémentées en fonctions pures dans `src/lib/` (§10). Les seuils sont dans `src/domain/thresholds.ts` (§6).
 
 **Parcours**
-1. Un module contient N leçons. La carte hero affiche la **prochaine leçon non faite du module actif**.
+1. Un module contient N leçons. La carte hero affiche la **prochaine leçon non faite du module actif**. S'il n'y en a pas (`getNextLesson` ⇒ `null`), la carte hero devient « Parcours à jour » + « De nouvelles leçons arrivent bientôt » + CTA « Parler avec Maya » (→ `/free-speak`).
+1 bis. Un tap sur un module (terminé ou en cours) ouvre sa **prochaine leçon non faite**, ou sa **première leçon** s'il est terminé. Les modules verrouillés et « Bientôt disponible » ne sont pas pressables.
 2. Un module se déverrouille quand **toutes les leçons du module précédent** sont terminées (sans score minimum). Dans un module débloqué, les leçons sont libres.
 3. Statuts de module (terminé / en cours / verrouillé / bientôt disponible) dérivés de `LessonProgress`. Un module **sans leçon** n'est jamais terminé : il reste verrouillé, s'affiche « Bientôt disponible » et garde les modules suivants verrouillés.
 
@@ -81,7 +82,7 @@ Ces règles sont implémentées en fonctions pures dans `src/lib/` (§10). Les s
 9. **Clarté** = moyenne des scores du diff des exercices tentés. Discussion libre ⇒ `null`, affiché « — ».
 10. Tuile « Temps parlé » (remplace +XP) = `speakingMs`.
 11. **Streak** : un jour (local) compte s'il a au moins 1 session `completed`, ou `partial` avec ≥ 1 exercice ou ≥ 1 message de l'utilisateur. Une session compte pour le jour où elle a commencé. Le jour en cours pas encore pratiqué ne casse pas la série.
-12. **Objectif hebdo** = `sessionsPerWeek` uniquement. Semaine du lundi au dimanche, heure locale. Un jour de la semaine est coché selon la règle 11 ; « N / M » = jours cochés / `sessionsPerWeek`.
+12. **Objectif hebdo** = `sessionsPerWeek` uniquement. Semaine du lundi au dimanche, heure locale. Un jour de la semaine est coché selon la règle 11. Libellé : « N / M jours actifs » (N = jours cochés, M = `sessionsPerWeek`).
 13. « Mots maîtrisés » (ex-« Mots appris ») = mots dont la stabilité ≥ `MASTERED_STABILITY_DAYS` (21 j).
 14. **Améliorations** : au maximum `MAX_SUMMARY_IMPROVEMENTS` (2). D'abord les corrections de formulation de Maya (dans l'ordre, sans doublon), puis les mots au plus bas score (proxy de prononciation) : mots des exercices au score le plus bas d'abord, `improve` avant `missing`, sans doublon. Aucune ⇒ message positif.
 
@@ -110,11 +111,12 @@ Ces règles sont implémentées en fonctions pures dans `src/lib/` (§10). Les s
 
 | Écran | Donnée affichée | Source |
 |---|---|---|
-| **Accueil** | « Bonjour[, nom] ! », « Niveau A2 » | `profile.get()` |
-| | Badge série | dérivé : streak (règle 11) sur `sessions.listBetween` |
-| | Carte hero : titre, « Scénario réel • N min d'oral » | `Lesson` choisie par « prochaine leçon » (règle 1) |
-| | « N mots à revoir » | `flashcards.countDue(now)` |
-| | Modules + statut | `content.listModules()` + `progress.listAll()` (règles 2–3) |
+| **Accueil** | « Bonjour, {nom} » (« Bonjour ! » si vide), « Niveau A2 » | `profile.get()` |
+| | Badge série « N jours » (masqué si 0) | dérivé : streak (règle 11) sur `sessions.listBetween` |
+| | Carte hero : titre, « {scenarioLabel} • N min d'oral », ou « Parcours à jour » | `Lesson` choisie par « prochaine leçon » (règle 1) |
+| | « N mots à revoir » / « Aucun mot à revoir » | `flashcards.countDue(now)` |
+| | Modules + statut, leçon ouverte au tap | `content.listModules()` + `progress.listAll()` (règles 1 bis, 2–3) |
+| | *(chargement)* | `src/features/home/` : `loadHomeData(repos, now)` ⇒ `selectHomeData` (pure) ; rechargé à chaque focus de l'écran |
 | **Leçon guidée** | Progression, badge scénario | index local / `exercises.length`, `Lesson.scenarioLabel` |
 | | Question, 0,8x, réécouter | `Exercise.prompt` (TTS avec `Lesson.accent`) |
 | | Phrase cible + surlignage | `target` / `template` + diff ⇒ `WordFeedback[]` |
@@ -133,7 +135,7 @@ Ces règles sont implémentées en fonctions pures dans `src/lib/` (§10). Les s
 | **Détail d'un mot** | Fiche + « Supprimer » | `words.get(id)`, `words.delete(id)` |
 | **Profil** | Initiales, objectif, niveau | `profile.get()` |
 | | Série / Temps parlé / Mots maîtrisés | streak ; `sessions.totalSpeakingMs()` ; `words.count({ filter: 'mastered' })` |
-| | « N / M sessions » + semaine L→D | `weeklyGoal.sessionsPerWeek` + `sessions.listBetween(début, fin de semaine)` (règle 12) |
+| | « N / M jours actifs » + semaine L→D | `weeklyGoal.sessionsPerWeek` + `sessions.listBetween(début, fin de semaine)` (règle 12) |
 | | Préférences de Maya | `UserProfile.preferences` |
 | **Résumé** | Titre, scénario, durée | `Session` (+ `Lesson` si `kind = lesson`) |
 | | Mots parlés / Clarté / Temps parlé, Série | `wordsSpoken`, `clarity` (« — » si null), `speakingMs`, streak |
@@ -173,6 +175,7 @@ Interfaces dans `src/data/repositories.ts`. Elles **ne contiennent aucune règle
 - `validateContent(rawModules, rawLessons)` (pure) vérifie en plus : ids de leçon uniques, chaque `lessonIds` pointe vers une leçon valide, `lesson.moduleId` = module qui la liste, une leçon n'est listée qu'une fois, aucune leçon orpheline.
 - `getContentCatalog()` : en **dev**, toute erreur lève une exception explicite ; en **prod**, les leçons invalides sont exclues et l'UI affiche « contenu indisponible ».
 - Un test unitaire valide tous les JSON (`src/content/__tests__/content.test.ts`).
+- **Règle d'écriture** : dans `target` (`repeat`, `respond`) et `answer` (`complete`), **pas de contraction ambiguë** (`'d` = had/would, `'s` = is/has/possessif) **ni de nombre > 100** (la normalisation ne convertit en lettres que 0–100). On écrit la forme canonique (`I would`, `four one two`) ; les variantes (`I'd`, `412`) vont dans `accepted`. Vérifié par le test de contenu.
 
 ---
 

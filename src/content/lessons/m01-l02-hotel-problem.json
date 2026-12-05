@@ -38,8 +38,14 @@
         "text": "Which room are you in?",
         "translationFr": "Dans quelle chambre êtes-vous ?"
       },
-      "target": { "text": "I'm in room 412.", "translationFr": "Je suis dans la chambre 412." },
-      "accepted": ["Room 412.", "It's room 412."],
+      "target": { "text": "I'm in room four one two.", "translationFr": "Je suis dans la chambre 412." },
+      "accepted": [
+        "I'm in room 412.",
+        "I'm in room four twelve.",
+        "Room four one two.",
+        "Room 412.",
+        "It's room 412."
+      ],
       "tipFr": "Les numéros de chambre se lisent souvent chiffre par chiffre : « four one two »."
     },
     {
